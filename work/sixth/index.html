@@ -9,13 +9,153 @@
   <link rel="stylesheet" href="./css/style.css">
   <title>Document</title>
 </head>
-<body>
-  <div class="wrapper" id="wrapper">
-    <button type="button" class="btn search-btn" id="pokemon_search">ポケモンを探す</button>
-  </div>
-  <script src="../../common/js/jquery.js"></script>
-  <script>
+  <body>
+    <form action="jquery.js" method="post"></form>
+     <div class="wrapper" id="wrapper">
+     <button type="button" class="btn search-btn" id="pokemon_search">ポケモンを探す</button>
+     </div>
+    <script src="../../common/js/jquery.js"></script>
+   <script>
     // 回答はここに書いてね
+
+    //探すときの挙動
+    $('#pokemon_search').click(found);
+    //「戻る」にも「逃げる」にも data-js="reset" がついているので、この1つだけで両方動く
+    
+    //escape実行
+    $(document).on('click', '[data-js="reset"]', function() {
+    //.on(動作したら,これを参照)クリックしたら,functionの中を実行。
+    location.reload();
+    //今いるwedページのurl.reloadページの再読み込み
+    });
+    //捕まえるときの挙動
+    $(document).on('click', '#catch', get_target);
+   //.on(動作したら,この情報を持ったところを参照)クリックしたら,functionの中を実行。
+
+
+
+
+
+
+
+    //捕まえたときの挙動
+    function found() {
+      let randomNum = Math.floor(Math.random() * 151) + 1;
+      //ランダムで0～1、floorで小数点切り捨て、150通り出るように。（ランダムメソットは必ず小なり）
+      //だけど今は０が含まれている状態になるので+1を足して151種類になるようにする。
+      //なので最低でも（0+１）＝１から出る
+
+        $.ajax({ //if
+        //ajaxはHTTP通信機能を司るもの
+        url: `https://pokeapi.co/api/v2/pokemon/${randomNum}`,
+        //ポケモン画像データのばしょ
+        method: 'GET'
+        //HTTPリクエストが飛ばされる
+        }).done(function(res) { 
+        //ダンが通信が完了したかエラーだったか受け取り、処理を状況に応じて通す(functionへ)
+        //resに通ったURLの情報すべてと末尾を格納
+        console.log(res.sprites.front_default);
+        /*
+
+
+
+        res=URLの住所から「ポケモンの全データ」が返ってきて、res という箱に入ります。大体はresから辿る
+        ・done()通信スイッチ
+
+        res変数であり、res.受け取るもの　この受け取るものは相手があらかじめ決めた「項目名（キー）」があるのでそれを入力
+        */
+        $.ajax({ 
+        url: res.species.url,
+        //すぺしーず　　　上の画像取得したポケモンの名前にしたいので同じres（場所）から使用する
+        method: 'GET'
+        }).done(function(res2) { 
+        let pokemonName = res2.names[0].name;
+        //res2に取得したポケモンの情報.name[0]ネーム配列の0番目（日本語の）.name名前本体を取得 
+        console.log(res.species.url);
+
+
+        //ポケモンを探すを押した後　　res2を諸々参照
+        let encountHtml =
+        `
+        <p class="name">${pokemonName}</p>
+        <div>
+        <img class="img" src="${res.sprites.front_default}" alt="">
+        </div>
+        <div>
+        <button class="btn" id="catch">捕まえる</button>
+        <button class="btn" data-js="reset">逃げる</button>
+        </div>
+        `   
+        $('#wrapper').html(encountHtml)//.html　htmlに書き換える
+        ;
+        }).fail(function(err) { 
+        let errer =
+        `
+        <p class="name">エラーが発生しました。</p>
+        <button class="btn" data-js="reset">戻る</button>
+        `
+        $('#wrapper').html(errer)
+        });
+        });
+        }
+
+
+
+         
+
+        function get_target() {
+        //let pokemonball
+
+        $.ajax({ 
+        url: `https://pokeapi.co/api/v2/item/4`,
+        method: 'GET'
+        }).done(function(res3) { 
+        console.log(res3);
+
+
+
+        // 50%の確率で成功・失敗を分岐
+        if (Math.random() < 0.5) {
+        //ランダムからでた数字が0.5より大きかった場合
+
+        // 「捕まえる」成功時の画面表示
+        let doneHtml =
+        `
+        <p class="name">ゲットしました</p>
+        <div>
+        <img class="img" src="${res3.sprites.default}" alt="">
+        </div>
+        <button class="btn" data-js="reset">戻る</button>
+
+        `
+        $('#wrapper').html(doneHtml)
+
+        } else {
+        // 【失敗時】逃げられたメッセージを表示
+        let failHtml =
+        `
+        <p class="text">逃げられてしまった...</p>
+        <button class="btn mt" data-js="reset">戻る</button>
+        `
+        $('#wrapper').html(failHtml);
+        }
+
+        });
+        }
+
   </script>
 </body>
 </html>
+
+<!--
+// モンスターの取得
+'https://pokeapi.co/api/v2/pokemon/1'
+
+// モンスターボールの取得
+'https://pokeapi.co/api/v2/item/4'
+
+
+res.sprites.front_default
+ポケモン元画像
+
+-->

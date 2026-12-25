@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../../common/css/reset.css">
+  <link rel="stylesheet" href="../../common/css/base.css">
+  <link rel="stylesheet" href="./css/style.css">
+  <title>Document</title>
+</head>
+<body>
+  <form action="jquery.js" method="post"></form>
+  <div class="wrapper" id="wrapper">
+    <button type="button" class="btn search-btn" id="pokemon_search">ポケモンを探す</button>
+  </div>
+  <script src="../../common/js/jquery.js"></script>
+  <script>
+    // 回答はここに書いてね
+      // 「捕まえる」失敗時の画面表示
+
+ $('#pokemon_search').click(found);
+ 
+ 
+ // 「戻る」にも「逃げる」にも data-js="reset" がついているので、この1つだけで両方動く
+$(document).on('click', '[data-js="reset"]', function() {
+  location.reload();
+});
+
+
+
+ function found() {
+// 「ポケモンを探す」後の画面表示
+   let randomNum = Math.floor(Math.random() * 151) + 1;
+
+  $.ajax({ 
+  url: `https://pokeapi.co/api/v2/pokemon/${randomNum}`,
+  method: 'GET'
+  }).done(function(res) { 
+   console.log(res.sprites.front_default);
+    //resの遷移先に
+    /*
+ 1. $.ajax({ url: ... }) で取りに行く
+	• あなたのプログラムが、インターネット越しに上のURLへ「データをください」と通信します。
+2. .done(function(res) { ... }) で受け取る
+	• 「pokepi」Webサーバー送られてきた上の { ... } のデータ丸ごとが、res という名前の変数（引数） の中に自動的に入ります。
+
+  res変数であり、res.受け取るもの　この受け取るものは相手があらかじめ決めた「項目名（キー）」があるのでそれを入力
+*/
+  $.ajax({ 
+  url: res.species.url,
+  method: 'GET'
+  }).done(function(res2) { 
+    pokemonName = res2.names[0].name;
+   console.log(res.species.url);
+  
+   
+
+let encountHtml =
+  `
+    <p class="name">${pokemonName}</p>
+    <div>
+      <img class="img" src="${res.sprites.front_default}" alt="">
+    </div>
+    <div>
+      <button class="btn" id="catch">捕まえる</button>
+      <button class="btn" data-js="reset">逃げる</button>
+    </div>
+  `   
+  $('#wrapper').html(encountHtml)//.html　htmlに書き換える
+
+
+;
+}).fail(function(err) { 
+  let errer =
+  `
+  <p class="name">エラーが発生しました。</p>
+  <button class="btn" data-js="reset">戻る</button>
+`
+$('#wrapper').html(errer)
+});
+});
+}
+
+
+
+$(document).on('click', '#catch', get_target); 
+   
+function get_target() {
+//let pokemonball
+
+$.ajax({ 
+  url: `https://pokeapi.co/api/v2/item/4`,
+  method: 'GET'
+  }).done(function(res3) { 
+   console.log(res3);
+
+
+  
+  
+ // 50%の確率で成功・失敗を分岐
+    if (Math.random() < 0.5) {
+      // 【成功時】モンスターボールの画像と「ゲットしました」を表示
+      
+
+  // 「捕まえる」成功時の画面表示
+  let doneHtml =
+  `
+    <p class="name">ゲットしました</p>
+    <div>
+     <img class="img" src="${res3.sprites.default}" alt="">
+    </div>
+    <button class="btn" data-js="reset">戻る</button>
+  
+    `
+   $('#wrapper').html(doneHtml)
+
+  } else {
+      // 【失敗時】逃げられたメッセージを表示
+      
+    let failHtml =
+  `
+    <p class="text">野生の${pokemonName}は逃げ出した！</p>
+    <button class="btn mt" data-js="reset">戻る</button>
+  `
+      $('#wrapper').html(failHtml);
+  }
+
+ });
+}
+  
+  </script>
+</body>
+</html>
+
+<!--
+// モンスターの取得
+'https://pokeapi.co/api/v2/pokemon/1'
+
+// モンスターボールの取得
+'https://pokeapi.co/api/v2/item/4'
+
+
+res.sprites.front_default
+ポケモン元画像
+
+-->
