@@ -49,12 +49,51 @@
 <script src="../../common/js/jquery.js"></script>
 <script>
 // 第1問  id='q1'の要素の文字色を赤色にせよ。
+$(function(){
+  $('#q1').css('color','red');
+//cssの第一引数の中にはプロパティが入っている
 // 第2問  id='q2'の要素をクリックしたら背景色をピンクにせよ。
+$('#q2').click(function(){
+  $(this).css('background-color','pink')
+});
+
 // 第3問  id='q3'の要素をクリックしたらこの要素の前後とこの要素内の前後にテキストを挿入せよ。
+$('#q3').click(function(){
+  $(this).prepend('ウサギ好きに朗報！') //場所の関数
+         .append('１２月うさフェス情報')
+         .before('うさぎ好き集まれ')
+         .after('↑ブログを読む')
+});
+//.出繋げることはメソッドチェーン
 // 第4問  id='q4'の要素をクリックしたらこの要素にlargeというクラスを付与せよ。
+
+$('#q4').click(function(){
+  $(this).addClass('large');
+});
+
 // 第5問  id='q5'の要素をクリックしたらこの要素を2秒かけてmargin-topとmargin-leftを100pxの位置に移動させよ。
+$('#q5').click(function(){
+  $(this).animate({
+    'marginLeft': 100,
+    'marginTop': 100
+  },2000);
+});
 // 第6問  id='q6'の子要素をクリックしたら、その要素のインデックス（何番目か）をconsole.log()とalert()を用いて表示させよ。
+$('#q6').find('li').click(function(){//find関数は指定したところから一致したものを探し出す
+  //  ↑いくつかのボタンを参照　↑そこをクリックしたら
+  var targetNum = $(this).index();
+ //変数。クリックされたli自身、indexはその要素が兄弟要素の中で何番目にあるかを取得する
+  console.log(targetNum);
+  alert(targetNum+1);
+});
 // 第7問  id='q7'の要素をクリックしたらこの要素に設定してあるdata属性をconsoleに表示せよ。
+$('#q7').click(function(){
+  var text = $(this).data('text');
+//.data() 関数（メソッド）は、「HTML要素に独自のデータ（値）を埋め込んだり、埋め込まれたデータを取得したりする」ための機能
+  console.log(text);
+});
+
+});
 </script>
 </body>
 </html>

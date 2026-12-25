@@ -56,6 +56,25 @@
       // .slideUp() 要素がスライドしながら非表示されます。
       // .children() 要素の子要素を取得します。
       // .stop() 現在動作中のアニメーション処理を全て中止します。
+  
+  $('.menu__list > li').hover(openMenu, closeMenu);
+  //liを表示させたいー＞ホバーしてなる動作（開く、閉じる）関数
+  
+  function openMenu() {
+    $(this).children('ul').stop().slideDown();
+  }
+//clssタグをセレクターにする（要素はあまり使わない）
+  //ホバーしてる時の位置の子情報（<ul....）を取得し、ulのすべてを表示させながらアニメーションを動かす。
+  //stopが先に来ている理由は、ループを見越して連続で動かした場合、直前の動きを止めてからanimationに入るので
+  //動作がきれいになる
+
+  function closeMenu() {
+    $(this).children('ul').stop().slideUp();
+  }
+
+
+      
+      //('.menu__list__childList','.menu__list__childList__title')
       // [確認してほしい挙動]
       // ・ホバー時にリストがスライドしながら表示されること
       // ・連続で何回もホバーした時、手を止めているのにリストがスライドし続けないか

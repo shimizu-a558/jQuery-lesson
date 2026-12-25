@@ -38,7 +38,8 @@
             </a>
           </li>
           <li data-category-type="php">
-            <a href="https://phalconphp.com/ja/" class="article">
+            <!--<a href="https://phalconphp.com/ja/" class="article">-->
+            <a href="https://phalcon.io/" class="article">
               <i class="article-icon is-phalcon"></i>
               <p class="article-name">Phalcon</p>
             </a>
@@ -91,6 +92,35 @@
       // ・セレクトボックスのvalueとliのdata-category-typeが一致しているものをだけ表示させる。
       // ・Allを選択した場合のみ全てのliを表示させる。
       // ・処理は関数化し、クリックしたら用意した関数を呼び出すようにしてください。
+      
+    $('select').change(filterList);
+    //選んだ内容を実行する
+
+    // 1. 絞り込みをする関数（やり方のまとめ）
+     function filterList() {
+   
+     const select_it = $('select').val();
+     //何を選んだのか、変数に要素を格納しておく
+     select_it === 'all'?$('li').show() : $('li').hide();
+     //s変数にallが入っている場合、liの中を全て表示。不一致の場合、隠す
+
+     // リストの項目を1つずつチェックする
+     $('li').each(function(index, element){
+      //indexは<li何番目の数字か判別,<liのオブジェクトデータ（一応要素別に分けてくれる）
+     const get_category = $(this).data('category-type');
+     //$this=各liで、そこからdataで取得した<li data-categoryカテゴリー-type="css">のcssなどのタイプを判別し、g変数に格納
+      
+     if (select_it === get_category){
+     //もし選んだ内容と選んだ内容のタイプが一致していたら
+     $(this).show();
+     //選択されているものの通り、結果を表示させる。（この時点ではまだ命令）
+        }
+      });
+     }
+
+  // 2. 選択欄が変わったとき、上の関数を呼び出す
+  //$('select').change(filterList);
+
       // [使うメソッド]
       // .show() 要素を表示させる
       // .hide() 要素を隠す
